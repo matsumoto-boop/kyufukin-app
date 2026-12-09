@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社割NEXT UI/UX刷新 リファレンスボード</title>
+<style>
+  :root{--bg:#f4f3f0;--ink:#16161a;--sub:#6b6b73;--card:#fff;--line:#e3e1dc;--accent:#a6d049;--dark:#16161a}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{padding:56px 6vw 28px;max-width:1400px;margin:0 auto}
+  .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--sub);font-weight:700}
+  h1{font-size:clamp(26px,4vw,44px);line-height:1.25;margin:10px 0 14px;letter-spacing:-.01em}
+  header p{max-width:720px;color:var(--sub);font-size:15px}
+  .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:1400px;margin:0 auto;padding:0 6vw 8px}
+  .theme{background:var(--dark);color:#fff;border-radius:18px;padding:18px 20px}
+  .theme b{display:block;font-size:15px;margin-bottom:4px}
+  .theme b i{font-style:normal;color:var(--accent);margin-right:6px}
+  .theme span{font-size:12.5px;color:#c9c9cf}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(244,243,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:24px}
+  .bar-in{max-width:1400px;margin:0 auto;padding:12px 6vw;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+  .count{margin-left:auto;font-size:12px;color:var(--sub)}
+  main{max-width:1400px;margin:0 auto;padding:24px 6vw 80px;columns:4 260px;column-gap:18px}
+  .card{break-inside:avoid;background:var(--card);border-radius:20px;overflow:hidden;margin-bottom:18px;box-shadow:0 1px 0 var(--line);cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  .media{position:relative;background:#ddd;line-height:0}
+  .media img,.media video{width:100%;height:auto;display:block}
+  .badge{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;line-height:1;padding:6px 9px;border-radius:999px;background:rgba(22,22,26,.82);color:#fff}
+  .badge.v::before{content:"▶ "}
+  .body{padding:14px 16px 16px}
+  .body h3{font-size:14.5px;line-height:1.4}
+  .src{font-size:11.5px;color:var(--sub);margin-top:2px}
+  .note{font-size:12.5px;color:#3d3d44;margin-top:8px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:11px;background:#efeee9;border-radius:6px;padding:2px 8px;color:#55555c}
+  .idea{margin-top:10px;font-size:12px;background:#f1f7e2;border-left:3px solid var(--accent);padding:7px 10px;border-radius:0 8px 8px 0;color:#2c3a10}
+  .idea b{font-weight:700}
+  .lb{position:fixed;inset:0;background:rgba(10,10,12,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:24px;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb video,.lb img{max-width:min(92vw,900px);max-height:88vh;border-radius:16px;background:#000}
+  footer{max-width:1400px;margin:0 auto;padding:0 6vw 60px;font-size:12px;color:var(--sub)}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">SHAWARI NEXT / UI·UX RENEWAL</div>
+  <h1>社割NEXT（サイト＋スマホアプリ）<br>UI/UX刷新 リファレンスボード</h1>
+  <p>Pinterestなどで集めた「好きなUI/UX」の動画12本と静止画2枚をまとめたボードです。カードにマウスを乗せると動画が再生され、クリックで拡大できます。各カードの緑のメモは、社割NEXTに当てはめる場合の仮説です。</p>
+</header>
+
+<section class="themes">
+  <div class="theme"><b><i>01</i>動きで状態を伝える</b><span>タブ切替・カード遷移・数値の変化など、操作の結果をアニメーションで見せる</span></div>
+  <div class="theme"><b><i>02</i>カードを主役にする</b><span>画面全体をカードの重なりと奥行きで構成し、スワイプで探索させる</span></div>
+  <div class="theme"><b><i>03</i>丸み・余白・大きな文字</b><span>角丸のUI、たっぷりの余白、太い見出しで「読む」より「触る」画面にする</span></div>
+  <div class="theme"><b><i>04</i>ひとつの強い色</b><span>モノトーンに差し色1色（ライム／オレンジ）で、主要ボタンだけを際立たせる</span></div>
+</section>
+
+<div class="bar"><div class="bar-in" id="bar"></div></div>
+<main id="grid"></main>
+<footer>※ 画像・動画は参考用に収集したものです。各作品の著作権は原作者に帰属します。社内での検討用途に限ってご利用ください。</footer>
+<div class="lb" id="lb"></div>
+
+<script>
+const items = [
+  {t:'v',f:'v11',title:'Blob sofa — ストアハウス',src:'Dribbble系 / 3Dオブジェ',note:'3Dオブジェと大きな見出しの色が、切替ごとに一斉に変わる。',tags:['3D','色替え','遷移'],idea:'給付金の種類（住宅・育児・健康など）ごとにアクセント色とオブジェを切り替える'},
+  {t:'v',f:'v10',title:'iPhone Card Swipe Animation Concept',src:'Dribbble',note:'読み物がカードとして束ねられ、スワイプで1枚ずつ開く。',tags:['カード','スワイプ','記事'],idea:'診断結果を「カードの束」にして、1枚ずつめくりながら受給できる給付金を見せる'},
+  {t:'v',f:'v08',title:'Destination Cards | Mo Rashidi',src:'Pinterest / Layers',note:'重なったカードを送ると背景のぼかしと色も追従する。',tags:['カード','奥行き','ぼかし'],idea:'給付金カードを重ねて表示し、金額や締切の近いものを手前に出す'},
+  {t:'v',f:'v06',title:'Tab bar switching effect',src:'Dribbble',note:'選択中のタブが水滴のように移動し、アイコンが入れ替わる。',tags:['タブバー','マイクロインタラクション'],idea:'アプリ下部ナビ（ホーム／診断／マイページ）の切替に採用'},
+  {t:'s',f:'s01',title:'ショッピングアプリ（ライム）',src:'静止画 / Topsysammy',note:'フローティングの下部ナビ、丸いボタン、ライムの差し色が特徴。',tags:['タブバー','差し色','角丸'],idea:'下部ナビを「浮かせた丸いバー」にして、現在地だけ色と文字を出す'},
+  {t:'v',f:'v02',title:'Top 5 Mobile Interaction Designs',src:'Pinterest',note:'暗い背景に1つの天体。スクロールで画面全体が変化する演出。',tags:['スクロール','ダーク','没入'],idea:'診断完了時に、受給見込み額が画面全体の演出で立ち上がる'},
+  {t:'v',f:'v09',title:'ファッションEC（SPRING）',src:'Pinterest',note:'大きな文字と余白、商品への遷移がページ送りのように滑らか。',tags:['ミニマル','大きな文字','遷移'],idea:'トップの見出しを大きくし、読み込み後に1項目ずつ表示する'},
+  {t:'s',f:'s02',title:'ファッションEC（オレンジ）',src:'静止画',note:'黒いタブバーとオレンジのボタン。カートまで同じ形で統一。',tags:['差し色','ピル型UI','ECフロー'],idea:'申請フローの最後の「申請する」を、1色のピル型ボタンに統一する'},
+  {t:'v',f:'v12',title:'ミニマル プロダクト紹介',src:'Pinterest',note:'黒基調に小さなロゴ。写真が主役の静かな導入画面。',tags:['ダーク','写真','導入'],idea:'初回起動のウェルカム画面に、写真と短いコピーだけを置く'},
+  {t:'v',f:'v07',title:'ワイン商品カード（コーラル）',src:'Pinterest',note:'波形の背景とやわらかい影。購入オプションがその場で切り替わる。',tags:['やわらか','商品カード','切替'],idea:'給付金の詳細ページで、金額や申請方法をその場で切り替えて表示する'},
+  {t:'v',f:'v05',title:'ダークUI：コレクション＋カート',src:'Pinterest',note:'一覧からカートへ、カードが動いて移る。',tags:['ダーク','カード','遷移'],idea:'給付金を「候補リスト」へ追加し、申請書にまとめる流れを見せる'},
+  {t:'v',f:'v01',title:'QClay Design',src:'Pinterest',note:'粘土のような3Dカードが並ぶ。素材感で親しみを出す。',tags:['3D','質感','カード'],idea:'マスコットや給付金のアイコンを3D化し、堅いイメージをやわらげる'},
+  {t:'v',f:'v03',title:'シューズEC（ダーク背景）',src:'Pinterest',note:'商品カードが切り替わり、色のテーマごと入れ替わる。',tags:['商品カード','色替え','ダーク'],idea:'ホームの「あなたへのおすすめ」をカードの切替で見せる'},
+  {t:'v',f:'v04',title:'hello — モーション',src:'Pinterest / Kőháry Gábor',note:'文字そのものが動いてあいさつする。ブランドの個性が出る。',tags:['文字','モーション','導入'],idea:'ログイン後に「こんにちは、○○さん」を動きのある文字で表示する'}
+];
+const grid=document.getElementById('grid'), bar=document.getElementById('bar'), lb=document.getElementById('lb');
+items.forEach((it,i)=>{
+  const el=document.createElement('article'); el.className='card'; el.dataset.type=it.t; el.dataset.tags=it.tags.join('|');
+  const m = it.t==='v'
+    ? `<video src="media/${it.f}.mp4" poster="media/${it.f}.jpg" muted loop playsinline preload="metadata"></video>`
+    : `<img src="media/${it.f}.jpg" alt="${it.title}" loading="lazy">`;
+  el.innerHTML=`<div class="media">${m}<span class="badge ${it.t==='v'?'v':''}">${it.t==='v'?'動画':'静止画'}</span></div>
+  <div class="body"><h3>${it.title}</h3><div class="src">${it.src}</div><p class="note">${it.note}</p>
+  <div class="tags">${it.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <div class="idea"><b>社割NEXTなら：</b>${it.idea}</div></div>`;
+  const v=el.querySelector('video');
+  if(v){el.addEventListener('mouseenter',()=>v.play().catch(()=>{}));el.addEventListener('mouseleave',()=>{v.pause();});}
+  el.addEventListener('click',()=>{
+    lb.innerHTML = it.t==='v'?`<video src="media/${it.f}.mp4" autoplay loop muted playsinline controls></video>`:`<img src="media/${it.f}.jpg" alt="">`;
+    lb.classList.add('on');
+  });
+  grid.appendChild(el);
+});
+lb.addEventListener('click',()=>{lb.classList.remove('on');lb.innerHTML='';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.click();});
+
+// フィルタ
+const types=[['all','すべて'],['v','動画'],['s','静止画']];
+const allTags=[...new Set(items.flatMap(i=>i.tags))];
+let fType='all', fTag=null;
+function render(){
+  let n=0;
+  grid.querySelectorAll('.card').forEach(c=>{
+    const ok=(fType==='all'||c.dataset.type===fType)&&(!fTag||c.dataset.tags.split('|').includes(fTag));
+    c.classList.toggle('hide',!ok); if(ok)n++;
+  });
+  bar.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',(b.dataset.k==='type'&&b.dataset.v===fType)||(b.dataset.k==='tag'&&b.dataset.v===fTag)));
+  document.getElementById('cnt').textContent=n+' 件';
+}
+types.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.dataset.k='type';b.dataset.v=v;b.onclick=()=>{fType=v;render()};bar.appendChild(b)});
+const sp=document.createElement('span');sp.className='sep';bar.appendChild(sp);
+allTags.forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.dataset.k='tag';b.dataset.v=t;b.onclick=()=>{fTag=fTag===t?null:t;render()};bar.appendChild(b)});
+const c=document.createElement('span');c.className='count';c.id='cnt';bar.appendChild(c);
+render();
+</script>
+</body>
+</html>
