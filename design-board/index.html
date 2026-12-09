@@ -63,6 +63,21 @@
   .qs a:hover{background:var(--accent)}
   .todo{margin-top:22px;background:var(--dark);color:#e8e8ec;border-radius:18px;padding:18px 22px;font-size:13px}
   .todo b{color:var(--accent)}
+  @media (max-width:700px){
+    header{padding:36px 5vw 18px}
+    .themes{display:flex;overflow-x:auto;gap:10px;padding:0 5vw 6px;scroll-snap-type:x proximity}
+    .theme{min-width:240px;flex:0 0 auto;scroll-snap-align:start}
+    .bar{position:static;margin-top:14px}
+    .bar-in,.arearow{flex-wrap:nowrap;overflow-x:auto;padding:8px 5vw;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .arearow{padding-top:0;padding-bottom:10px}
+    .bar-in::-webkit-scrollbar,.arearow::-webkit-scrollbar{display:none}
+    .chip{white-space:nowrap;flex:0 0 auto;padding:5px 12px;font-size:12.5px}
+    .sep,.count{flex:0 0 auto}
+    .count{margin-left:8px;white-space:nowrap}
+    .arealab{flex:0 0 auto}
+    main{padding:14px 5vw 60px;columns:1}
+    .areas{padding:8px 5vw 50px}
+  }
 </style>
 </head>
 <body>
