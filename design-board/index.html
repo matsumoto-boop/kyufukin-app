@@ -43,13 +43,32 @@
   .lb video,.lb img{max-width:min(92vw,900px);max-height:88vh;border-radius:16px;background:#000}
   footer{max-width:1400px;margin:0 auto;padding:0 6vw 60px;font-size:12px;color:var(--sub)}
   .hide{display:none}
+  .arearow{max-width:1400px;margin:0 auto;padding:0 6vw 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .arealab{font-size:12px;color:var(--sub);font-weight:700;margin-right:4px}
+  .chip.area.on{background:var(--accent);border-color:var(--accent);color:#16161a;font-weight:700}
+  .areas{max-width:1400px;margin:0 auto;padding:8px 6vw 70px}
+  .areas h2{font-size:clamp(20px,2.6vw,28px);margin-bottom:6px}
+  .areas>p{color:var(--sub);font-size:14px;max-width:760px;margin-bottom:22px}
+  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .abox{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 1px 0 var(--line)}
+  .abox h3{font-size:16px;margin-bottom:2px}
+  .abox .svc{font-size:12px;color:var(--sub);margin-bottom:10px}
+  .abox dl{font-size:13px}
+  .abox dt{font-weight:700;font-size:11.5px;color:#55555c;margin-top:10px;letter-spacing:.04em}
+  .abox dd{margin:2px 0 0}
+  .abox .use{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .qs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .qs a{font-size:12px;text-decoration:none;color:#16161a;background:#f1f7e2;border:1px solid #d7e8ad;border-radius:999px;padding:4px 11px}
+  .qs a:hover{background:var(--accent)}
+  .todo{margin-top:22px;background:var(--dark);color:#e8e8ec;border-radius:18px;padding:18px 22px;font-size:13px}
+  .todo b{color:var(--accent)}
 </style>
 </head>
 <body>
 <header>
   <div class="eyebrow">SHAWARI NEXT / UI·UX RENEWAL</div>
   <h1>社割NEXT（サイト＋スマホアプリ）<br>UI/UX刷新 リファレンスボード</h1>
-  <p>Pinterestなどで集めた「好きなUI/UX」の動画12本と静止画2枚をまとめたボードです。カードにマウスを乗せると動画が再生され、クリックで拡大できます。各カードの緑のメモは、社割NEXTに当てはめる場合の仮説です。</p>
+  <p>Pinterestなどで集めた「好きなUI/UX」の動画12本と静止画2枚をまとめたボードです。上部の「領域」ボタンで、事業領域ごとに向く参考を絞り込めます。カードにマウスを乗せると動画が再生され、クリックで拡大できます。各カードの緑のメモは、社割NEXTに当てはめる場合の仮説です。</p>
 </header>
 
 <section class="themes">
@@ -59,8 +78,9 @@
   <div class="theme"><b><i>04</i>ひとつの強い色</b><span>モノトーンに差し色1色（ライム／オレンジ）で、主要ボタンだけを際立たせる</span></div>
 </section>
 
-<div class="bar"><div class="bar-in" id="bar"></div></div>
+<div class="bar"><div class="bar-in" id="bar"></div><div class="arearow" id="arearow"></div></div>
 <main id="grid"></main>
+<section class="areas" id="areas"></section>
 <footer>※ 画像・動画は参考用に収集したものです。各作品の著作権は原作者に帰属します。社内での検討用途に限ってご利用ください。</footer>
 <div class="lb" id="lb"></div>
 
@@ -81,9 +101,13 @@ const items = [
   {t:'v',f:'v03',title:'シューズEC（ダーク背景）',src:'Pinterest',note:'商品カードが切り替わり、色のテーマごと入れ替わる。',tags:['商品カード','色替え','ダーク'],idea:'ホームの「あなたへのおすすめ」をカードの切替で見せる'},
   {t:'v',f:'v04',title:'hello — モーション',src:'Pinterest / Kőháry Gábor',note:'文字そのものが動いてあいさつする。ブランドの個性が出る。',tags:['文字','モーション','導入'],idea:'ログイン後に「こんにちは、○○さん」を動きのある文字で表示する'}
 ];
+const AREAS=['住まい','金融・家計','健康','優待・ギフト','福利厚生・ポイント','給付金','共同購入','社内報・通知','管理・レポート','オンボーディング・家族'];
+// 各参考がどの領域に向くか（空＝全領域に共通）
+const itemAreas={v11:['住まい','優待・ギフト'],v10:['給付金','社内報・通知'],v08:['住まい','優待・ギフト','給付金'],v06:[],s01:[],v02:['金融・家計','給付金','健康'],v09:['優待・ギフト','社内報・通知'],s02:['共同購入'],v12:['オンボーディング・家族'],v07:['住まい','金融・家計'],v05:['共同購入','給付金'],v01:[],v03:['優待・ギフト'],v04:['オンボーディング・家族']};
+items.forEach(i=>i.areas=itemAreas[i.f]||[]);
 const grid=document.getElementById('grid'), bar=document.getElementById('bar'), lb=document.getElementById('lb');
 items.forEach((it,i)=>{
-  const el=document.createElement('article'); el.className='card'; el.dataset.type=it.t; el.dataset.tags=it.tags.join('|');
+  const el=document.createElement('article'); el.className='card'; el.dataset.type=it.t; el.dataset.tags=it.tags.join('|');el.dataset.areas=it.areas.join('|');
   const m = it.t==='v'
     ? `<video src="media/${it.f}.mp4" poster="media/${it.f}.jpg" muted loop playsinline preload="metadata"></video>`
     : `<img src="media/${it.f}.jpg" alt="${it.title}" loading="lazy">`;
@@ -105,20 +129,76 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.click();});
 // フィルタ
 const types=[['all','すべて'],['v','動画'],['s','静止画']];
 const allTags=[...new Set(items.flatMap(i=>i.tags))];
-let fType='all', fTag=null;
+let fType='all', fTag=null, fArea=null;
 function render(){
   let n=0;
   grid.querySelectorAll('.card').forEach(c=>{
-    const ok=(fType==='all'||c.dataset.type===fType)&&(!fTag||c.dataset.tags.split('|').includes(fTag));
+    const ar=c.dataset.areas?c.dataset.areas.split('|'):[];
+    const ok=(fType==='all'||c.dataset.type===fType)&&(!fTag||c.dataset.tags.split('|').includes(fTag))&&(!fArea||ar.length===0||ar.includes(fArea));
     c.classList.toggle('hide',!ok); if(ok)n++;
   });
-  bar.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',(b.dataset.k==='type'&&b.dataset.v===fType)||(b.dataset.k==='tag'&&b.dataset.v===fTag)));
+  document.querySelectorAll('.bar .chip').forEach(b=>b.classList.toggle('on',(b.dataset.k==='type'&&b.dataset.v===fType)||(b.dataset.k==='tag'&&b.dataset.v===fTag)||(b.dataset.k==='area'&&b.dataset.v===fArea)));
   document.getElementById('cnt').textContent=n+' 件';
 }
 types.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.dataset.k='type';b.dataset.v=v;b.onclick=()=>{fType=v;render()};bar.appendChild(b)});
 const sp=document.createElement('span');sp.className='sep';bar.appendChild(sp);
 allTags.forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.dataset.k='tag';b.dataset.v=t;b.onclick=()=>{fTag=fTag===t?null:t;render()};bar.appendChild(b)});
+const arow=document.getElementById('arearow');
+const al=document.createElement('span');al.className='arealab';al.textContent='領域';arow.appendChild(al);
+AREAS.forEach(a=>{const b=document.createElement('button');b.className='chip area';b.textContent=a;b.dataset.k='area';b.dataset.v=a;b.onclick=()=>{fArea=fArea===a?null:a;render()};arow.appendChild(b)});
 const c=document.createElement('span');c.className='count';c.id='cnt';bar.appendChild(c);
+// ---- 領域ごとの設計ブリーフ（出典: xNEXT 事業ダッシュボード モック） ----
+const briefs=[
+ {a:'住まい',svc:'AI賃貸物件検索／引越・不用品買取／初期費用分割（12回）／家具・家電サブスク／社宅切替',
+  issue:'勤務地と現住所から「近く・広く・安い」を比べる。分割や見積りは金額が動くので、変化が目で追えることが大事。',
+  ui:['地図＋ボトムシート','比較カード','回数スライダー→月額が動く','見積りのステップ表示'],
+  q:['real estate app ui','property search map ui','moving checklist app ui','furniture subscription app ui']},
+ {a:'金融・家計',svc:'家計簿／NISA／住宅ローン相談／給与明細取込／給与前払い／ふるさと納税の控除上限／保険',
+  issue:'お金の数字を怖がらせずに見せる。本人確認（マイナンバー）や上限額・回収額など、確認が多い流れを短く感じさせる。',
+  ui:['リング／ドーナツ図','数値のカウントアップ','ステップ式の本人確認','スライダーで試算'],
+  q:['fintech app ui','budget tracker app ui','payslip scan app ui','loan calculator app ui']},
+ {a:'健康',svc:'ストレスチェック／メンタルヘルス（EAP）／健康診断管理／2次検診／オンライン診療／万歩計／ランキング',
+  issue:'繊細な情報を扱う。質問の多い回答で離脱させず、経年の変化と次の行動（再検査・予約）が分かること。',
+  ui:['1問1画面','進捗リング','経年グラフ／タイムライン','予約・チャット相談'],
+  q:['health app ui','mental health app ui','telemedicine app ui','step counter app ui']},
+ {a:'優待・ギフト',svc:'優待（ホテル・施設・レンタカー・ガソリン）／クーポン／eGift／毎週の懸賞／位置情報での通知',
+  issue:'使う場面が店頭・外出先に多い。探す手間を減らし、「当たる」「届く」を楽しい体験にする。',
+  ui:['マップ＋近くの優待','チケット型クーポン','スクラッチ／抽選演出','ギフトカード選択'],
+  q:['coupon app ui','gift card app ui','scratch card animation ui','rewards app ui']},
+ {a:'福利厚生・ポイント',svc:'カフェテリア／ポイント（有効期限6か月）／食事補助（月7,500円枠）／ピアボーナス／コワーキング／リモートワーク支援',
+  issue:'残高と期限をひと目で伝える。使い道を迷わせず、同僚への感謝も気軽に送れるようにする。',
+  ui:['ウォレット風カード','期限つき残高の見える化','感謝カードの送信','利用枠のゲージ'],
+  q:['loyalty points app ui','digital wallet card ui','employee benefits app ui','peer recognition kudos app']},
+ {a:'給付金',svc:'給付金検索／書類作成の支援（現在の診断アプリ）',
+  issue:'条件の多い診断を軽く感じさせる。結果は「いくらもらえるか」を先に見せ、書類作成まで迷わず進める。',
+  ui:['診断ウィザード','結果カードの束','金額の大きな表示','書類プレビュー／PDF'],
+  q:['eligibility checker ui','wizard form app ui','document upload app ui','result summary card ui']},
+ {a:'共同購入',svc:'購入シェア／送料シェア（4,000円で送料無料）／割勘シェア（プレゼント）',
+  issue:'「あと何人・いつまで」が成立の鍵。参加者が増える様子と、不成立時の扱いを分かりやすく伝える。',
+  ui:['残り人数と期限の進捗','アバターが集まる表現','割勘スライダー','成立の演出'],
+  q:['group buy app ui','split bill app ui','countdown progress ui','social shopping app ui']},
+ {a:'社内報・通知',svc:'社内報（アプリ／サイネージ）／会員通知／プッシュ通知／ビーコン',
+  issue:'企業ごとに内容が違う。短時間で読めて、アプリと大画面（サイネージ）の両方で成り立つ見せ方が要る。',
+  ui:['ストーリー形式','カードの束','横長サイネージ','通知センター'],
+  q:['stories ui design','news feed app ui','digital signage ui','notification center ui']},
+ {a:'管理・レポート',svc:'企業管理画面／代理店ポータル／xNEXT社内管理／レポート（簡易・拡張・完全）',
+  issue:'人事担当・代理店・社内でほしい情報が違う。数字を読むより「次にやること」が先に目に入ること。',
+  ui:['KPIタイル','ランキング／部署別','密度の高い表','承認フロー'],
+  q:['admin dashboard ui','hr analytics dashboard ui','agency portal ui','data table ui design']},
+ {a:'オンボーディング・家族',svc:'会員登録／初回起動／家族アカウント発行（2親等まで）／退職時の扱い',
+  issue:'入口で迷うと使われない。会社契約か個人契約か、家族を招待するかを、短い手順で伝える。',
+  ui:['ウェルカム画面','招待リンク／QR','権限の見える化','チェックリスト'],
+  q:['onboarding ui','family account invite ui','permission settings ui','welcome screen app design']}
+];
+const as=document.getElementById('areas');
+as.innerHTML=`<h2>領域ごとの設計ブリーフ</h2>
+<p>添付の事業ダッシュボードに載っているサービスを、画面設計の視点で10領域にまとめました。「画面の課題」と「向いているUI」は、サービス内容から私が整理した仮説です。検索リンクはPinterestの検索ページを開きます（ログイン済みのブラウザで開いてください）。</p>
+<div class="agrid">${briefs.map(b=>`<div class="abox"><h3>${b.a}</h3><div class="svc">${b.svc}</div><dl>
+<dt>画面の課題</dt><dd>${b.issue}</dd>
+<dt>向いているUI</dt><dd><div class="use">${b.ui.map(u=>`<span class="tag">${u}</span>`).join('')}</div></dd>
+<dt>Pinterestで探す</dt><dd><div class="qs">${b.q.map(q=>`<a href="https://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">${q}</a>`).join('')}</div></dd></dl></div>`).join('')}</div>
+<div class="todo"><b>追加のしかた：</b>気に入った動画・画像を送っていただければ、領域のタグを付けてこのボードに追加します。領域の絞り込みで「共通」の参考（タブバー・導入画面など）は常に表示されます。</div>`;
+
 render();
 </script>
 </body>
