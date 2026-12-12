@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>社割NEXT UI/UX刷新 リファレンスボード</title>
-<meta name="claude:search" content="UI/UXデザインの参考を集めたムードボード（ギャラリー）。スマホアプリ画面の動画23本と静止画17枚をカード形式で並べ、動画/静止画・タグ・事業領域で絞り込める。カードにマウスを乗せると動画が再生され、クリックで拡大する。領域ごとの設計ブリーフと検索リンクも載っている。別名: リファレンスボード、デザインギャラリー、モックボード。">
+<meta name="claude:search" content="UI/UXデザインの参考を集めたムードボード（ギャラリー）。スマホアプリ画面の動画35本と静止画20枚をカード形式で並べ、動画/静止画・タグ・事業領域で絞り込める。カードにマウスを乗せると動画が再生され、クリックで拡大する。領域ごとの設計ブリーフと検索リンクも載っている。別名: リファレンスボード、デザインギャラリー、モックボード。">
 <style>
   :root{--bg:#f4f3f0;--ink:#16161a;--sub:#6b6b73;--card:#fff;--line:#e3e1dc;--accent:#a6d049;--dark:#16161a}
   *{box-sizing:border-box;margin:0}
@@ -61,10 +61,16 @@
   .qs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .qs a{font-size:12px;text-decoration:none;color:#16161a;background:#f1f7e2;border:1px solid #d7e8ad;border-radius:999px;padding:4px 11px}
   .qs a:hover{background:var(--accent)}
+  .tagbox{max-width:1400px;margin:0 auto;padding:10px 6vw 0}
+  .tagbox summary{cursor:pointer;font-size:13px;color:var(--sub);font-weight:700;list-style:none;display:inline-block;padding:4px 0}
+  .tagbox summary::before{content:"＋ "}
+  .tagbox[open] summary::before{content:"－ "}
+  .tagrow{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 4px}
   .todo{margin-top:22px;background:var(--dark);color:#e8e8ec;border-radius:18px;padding:18px 22px;font-size:13px}
   .todo b{color:var(--accent)}
   @media (max-width:700px){
     header{padding:36px 5vw 18px}
+    h1{font-size:23px}
     .themes{display:flex;overflow-x:auto;gap:10px;padding:0 5vw 6px;scroll-snap-type:x proximity}
     .theme{min-width:240px;flex:0 0 auto;scroll-snap-align:start}
     .bar{position:static;margin-top:14px}
@@ -75,6 +81,7 @@
     .sep,.count{flex:0 0 auto}
     .count{margin-left:8px;white-space:nowrap}
     .arealab{flex:0 0 auto}
+    .tagbox{padding:6px 5vw 0}
     main{padding:14px 5vw 60px;columns:1}
     .areas{padding:8px 5vw 50px}
   }
@@ -84,7 +91,7 @@
 <header>
   <div class="eyebrow">SHAWARI NEXT / UI·UX RENEWAL</div>
   <h1>社割NEXT（サイト＋スマホアプリ）<br>UI/UX刷新 リファレンスボード</h1>
-  <p>Pinterestなどで集めた「好きなUI/UX」の動画23本と静止画17枚をまとめたボードです。上部の「領域」ボタンで、事業領域ごとに向く参考を絞り込めます。カードにマウスを乗せると動画が再生され、クリックで拡大できます。各カードの緑のメモは、社割NEXTに当てはめる場合の仮説です。</p>
+  <p>Pinterestなどで集めた「好きなUI/UX」の動画35本と静止画20枚をまとめたボードです。上部の「領域」ボタンで、事業領域ごとに向く参考を絞り込めます。カードにマウスを乗せると動画が再生され、クリックで拡大できます。各カードの緑のメモは、社割NEXTに当てはめる場合の仮説です。</p>
 </header>
 
 <section class="themes">
@@ -95,6 +102,7 @@
 </section>
 
 <div class="bar"><div class="bar-in" id="bar"></div><div class="arearow" id="arearow"></div></div>
+<details class="tagbox" id="tagbox"><summary id="tagsum">タグで絞り込む</summary><div class="tagrow" id="tagrow"></div></details>
 <main id="grid"></main>
 <section class="areas" id="areas"></section>
 <footer>※ 画像・動画は参考用に収集したものです。各作品の著作権は原作者に帰属します。社内での検討用途に限ってご利用ください。</footer>
@@ -141,11 +149,26 @@ const items = [
   {t:'s',f:'s14',title:'Your Credits — 返済カードの一覧',src:'静止画',note:'カードごとに支払済み額と次回の支払日を並べる。上のタブで切り替える。',tags:['カード','金融','ダッシュボード'],idea:'給与前払いやローンの残りと次回の回収日を、カードで一覧にする'},
   {t:'s',f:'s15',title:'ホテル予約アプリ（ホーム＋詳細）',src:'静止画',note:'大きな問いかけの見出しと、写真の上のすりガラスの価格カード。差し色は青紫1色。',tags:['差し色','カード','角丸'],idea:'優待（ホテル・施設）の一覧から詳細へ、写真の上に価格カードを重ねて見せる'},
   {t:'s',f:'s16',title:'Black Box — 地図＋ボトムカード',src:'静止画',note:'黒基調の地図の下に店舗カード。白い「Book Now」ボタンが1つだけ目立つ。',tags:['地図','ダーク','ピル型UI'],idea:'近くの優待を地図で探し、下のカードから「使う」へ進ませる'},
-  {t:'s',f:'s17',title:'スマートホーム — 共有ユーザー',src:'静止画',note:'暗い背景にすりガラスの面。共有ユーザーをアバターの列で見せ、＋で追加する。',tags:['ダーク','アバター','すりガラス'],idea:'家族アカウントを「共有ユーザー」のアバター列にして、＋で招待する'}
+  {t:'s',f:'s17',title:'スマートホーム — 共有ユーザー',src:'静止画',note:'暗い背景にすりガラスの面。共有ユーザーをアバターの列で見せ、＋で追加する。',tags:['ダーク','アバター','すりガラス'],idea:'家族アカウントを「共有ユーザー」のアバター列にして、＋で招待する'},
+  {t:'s',f:'s18',title:'N99 Beauty Studio — 予約確認カード',src:'静止画',note:'ぼかした写真の上に、予約内容・日時・料金を1枚のカードにまとめ、下に大きな黒い支払いボタンを置く。',tags:['カード','予約フロー','ピル型UI'],idea:'給付金や優待の申請内容を1枚の確認カードにまとめ、最後に大きな1ボタンで進ませる'},
+  {t:'s',f:'s19',title:'白黒の予定アプリ（ノート追加＋カレンダー）',src:'静止画',note:'白と黒の2面を曲線でつなぎ、予定の一覧と日付を見せる。日時はドラム式で選ぶ。',tags:['ミニマル','カレンダー','フォーム'],idea:'給付金の申請期限や締切を、カレンダーと「今日の予定」で見せる'},
+  {t:'s',f:'s20',title:'ロック画面風ウィジェット（BRAVE）',src:'静止画',note:'赤・クリーム・深緑の3色の面を重ね、時刻を大きく見せる。',tags:['差し色','大きな文字','ウィジェット'],idea:'ホームの上部を、3色の面を重ねた「今日の状況」ウィジェットにする'},
+  {t:'v',f:'v24',title:'Glassy Payment Checkout',src:'Pinterest（動画）/ Code XR',note:'ガラス質感のカード決済。処理中の表示から、完了するとカードの色が変わる。',tags:['ガラス','決済','カード'],idea:'ポイントの利用や支払い確認の画面に使う'},
+  {t:'v',f:'v29',title:'Glassy Payment Checkout V2',src:'Pinterest（動画）/ Code XR',note:'背景をぼかした上に、カードと注文内容を並べる決済画面。完了まで一続きで見せる。',tags:['ガラス','決済','カード'],idea:'カフェテリアポイントを充当する画面に使う'},
+  {t:'v',f:'v25',title:'Pricing Cards Animation',src:'Pinterest（動画）/ Code XR',note:'料金プランのカードが並び、動きながら入れ替わる。',tags:['カード','料金','比較'],idea:'BASE／PLUS／PRO／FULLのプラン比較を、カードの切替で見せる'},
+  {t:'v',f:'v26',title:'Glassy Navbar UI',src:'Pinterest（動画）/ Code XR',note:'ガラスのように透けるナビバー。項目を選ぶと表示が切り替わる。',tags:['ナビ','ガラス','マイクロインタラクション'],idea:'サイト上部のナビをガラス質感にして、背景の写真や色を活かす'},
+  {t:'v',f:'v31',title:'Glassy Menu Navigation',src:'Pinterest（動画）/ Code XR',note:'「Menu」を押すと、ガラスの面が広がって項目（Home／Explore…）が出る。',tags:['メニュー','ガラス','展開'],idea:'ハンバーガーメニューの代わりに、押すと広がるガラスのメニューにする'},
+  {t:'v',f:'v34',title:'Navigation tabs V20',src:'Pinterest（動画）/ Code XR',note:'ガラスのタブ（Home／Search／Saved…）。選ぶと選択中の面が滑らかに動く。',tags:['タブバー','ガラス','マイクロインタラクション'],idea:'アプリのタブを、背景が透けるガラスにして写真を活かす'},
+  {t:'v',f:'v27',title:'Glassy Otp V2',src:'Pinterest（動画）/ Code XR',note:'4桁の認証コード。入力中は枠が光り、成功は緑、失敗は赤で伝える。',tags:['フォーム','ガラス','マイクロインタラクション'],idea:'会員登録の所属確認のコード入力に使う'},
+  {t:'v',f:'v32',title:'Glassy OTP V15',src:'Pinterest（動画）/ Code XR',note:'「受信箱を確認」から数字入力、確認済みの緑のチェックまで一続きで見せる。',tags:['フォーム','ガラス','成功表示'],idea:'家族アカウントの招待コードの入力に使う'},
+  {t:'v',f:'v28',title:'Receipt Animation',src:'Pinterest（動画）/ Code XR',note:'レシートがプリンターから出てきて、内容が見える。印刷の進み具合も表示される。',tags:['モーション','レシート','進捗'],idea:'申請完了後に、受付票をレシートのように出して見せる'},
+  {t:'v',f:'v30',title:'Skeuomorphism Dashboard',src:'Pinterest（動画）/ Code XR',note:'浮き出るような立体感のダッシュボード。貯蓄や目標のカードが並ぶ。',tags:['ダッシュボード','立体感','金融'],idea:'企業向けレポートや家計の目標を、立体的なカードで見せる'},
+  {t:'v',f:'v33',title:'Glassy Sidebar V10',src:'Pinterest（動画）/ Code XR',note:'サイドバーが、細いアイコンバーと広い表示を行き来する。',tags:['サイドバー','ガラス','管理画面'],idea:'企業・代理店の管理画面のサイドバーに使う'},
+  {t:'v',f:'v35',title:'Glassy side bar V20',src:'Pinterest（動画）/ Code XR',note:'ガラスのサイドバー。背景は青い星のイメージで、項目をたどるとハイライトが動く。',tags:['サイドバー','ガラス','ダーク'],idea:'管理画面を暗い背景のガラス質感にして、数字を見やすくする'}
 ];
 const AREAS=['住まい','金融・家計','健康','優待・ギフト','福利厚生・ポイント','給付金','共同購入','社内報・通知','管理・レポート','オンボーディング・家族'];
 // 各参考がどの領域に向くか（空＝全領域に共通）
-const itemAreas={v11:['住まい','優待・ギフト'],v10:['給付金','社内報・通知'],v08:['住まい','優待・ギフト','給付金'],v06:[],s01:[],v02:['金融・家計','給付金','健康'],v09:['優待・ギフト','社内報・通知'],s02:['共同購入'],v12:['オンボーディング・家族'],v07:['住まい','金融・家計'],v05:['共同購入','給付金'],v01:[],v03:['優待・ギフト'],v04:['オンボーディング・家族'],v13:['給付金','社内報・通知'],v14:[],v15:[],v16:['給付金'],s03:['オンボーディング・家族'],s04:['社内報・通知'],s05:[],s06:['健康','福利厚生・ポイント'],s07:['優待・ギフト'],s08:['住まい'],s09:['オンボーディング・家族'],s10:[],v17:[],v18:['給付金'],v19:['オンボーディング・家族','金融・家計'],v20:['管理・レポート'],v21:[],v22:['福利厚生・ポイント','金融・家計'],v23:['住まい'],s11:['共同購入','福利厚生・ポイント'],s12:['金融・家計'],s13:['金融・家計'],s14:['金融・家計'],s15:['優待・ギフト','住まい'],s16:['優待・ギフト'],s17:['オンボーディング・家族']};
+const itemAreas={v11:['住まい','優待・ギフト'],v10:['給付金','社内報・通知'],v08:['住まい','優待・ギフト','給付金'],v06:[],s01:[],v02:['金融・家計','給付金','健康'],v09:['優待・ギフト','社内報・通知'],s02:['共同購入'],v12:['オンボーディング・家族'],v07:['住まい','金融・家計'],v05:['共同購入','給付金'],v01:[],v03:['優待・ギフト'],v04:['オンボーディング・家族'],v13:['給付金','社内報・通知'],v14:[],v15:[],v16:['給付金'],s03:['オンボーディング・家族'],s04:['社内報・通知'],s05:[],s06:['健康','福利厚生・ポイント'],s07:['優待・ギフト'],s08:['住まい'],s09:['オンボーディング・家族'],s10:[],v17:[],v18:['給付金'],v19:['オンボーディング・家族','金融・家計'],v20:['管理・レポート'],v21:[],v22:['福利厚生・ポイント','金融・家計'],v23:['住まい'],s11:['共同購入','福利厚生・ポイント'],s12:['金融・家計'],s13:['金融・家計'],s14:['金融・家計'],s15:['優待・ギフト','住まい'],s16:['優待・ギフト'],s17:['オンボーディング・家族'],s18:['給付金','優待・ギフト'],s19:['給付金','管理・レポート'],s20:[],v24:['福利厚生・ポイント','金融・家計'],v29:['福利厚生・ポイント','金融・家計'],v25:['管理・レポート'],v26:[],v31:[],v34:[],v27:['オンボーディング・家族'],v32:['オンボーディング・家族'],v28:['給付金','福利厚生・ポイント'],v30:['金融・家計','管理・レポート'],v33:['管理・レポート'],v35:['管理・レポート']};
 items.forEach(i=>i.areas=itemAreas[i.f]||[]);
 const grid=document.getElementById('grid'), bar=document.getElementById('bar'), lb=document.getElementById('lb');
 items.forEach((it,i)=>{
@@ -179,12 +202,13 @@ function render(){
     const ok=(fType==='all'||c.dataset.type===fType)&&(!fTag||c.dataset.tags.split('|').includes(fTag))&&(!fArea||ar.length===0||ar.includes(fArea));
     c.classList.toggle('hide',!ok); if(ok)n++;
   });
-  document.querySelectorAll('.bar .chip').forEach(b=>b.classList.toggle('on',(b.dataset.k==='type'&&b.dataset.v===fType)||(b.dataset.k==='tag'&&b.dataset.v===fTag)||(b.dataset.k==='area'&&b.dataset.v===fArea)));
+  document.querySelectorAll('.bar .chip, .tagrow .chip').forEach(b=>b.classList.toggle('on',(b.dataset.k==='type'&&b.dataset.v===fType)||(b.dataset.k==='tag'&&b.dataset.v===fTag)||(b.dataset.k==='area'&&b.dataset.v===fArea)));
   document.getElementById('cnt').textContent=n+' 件';
+  tagsum.textContent=fTag?('タグ：'+fTag+'（選択中）'):'タグで絞り込む';
 }
 types.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.dataset.k='type';b.dataset.v=v;b.onclick=()=>{fType=v;render()};bar.appendChild(b)});
-const sp=document.createElement('span');sp.className='sep';bar.appendChild(sp);
-allTags.forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.dataset.k='tag';b.dataset.v=t;b.onclick=()=>{fTag=fTag===t?null:t;render()};bar.appendChild(b)});
+const tagrow=document.getElementById('tagrow'), tagsum=document.getElementById('tagsum');
+allTags.forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.dataset.k='tag';b.dataset.v=t;b.onclick=()=>{fTag=fTag===t?null:t;render()};tagrow.appendChild(b)});
 const arow=document.getElementById('arearow');
 const al=document.createElement('span');al.className='arealab';al.textContent='領域';arow.appendChild(al);
 AREAS.forEach(a=>{const b=document.createElement('button');b.className='chip area';b.textContent=a;b.dataset.k='area';b.dataset.v=a;b.onclick=()=>{fArea=fArea===a?null:a;render()};arow.appendChild(b)});
